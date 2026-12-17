@@ -10,7 +10,7 @@ const toneIcons = {
     loan: CarFront,
 }
 
-function Card({ title, value, tone = "primary", featured = false, isLoading = false, hideValue = false, href, children }) {
+function Card({ title, value, valueLabel, tone = "primary", featured = false, isLoading = false, hideValue = false, href, children }) {
     const Icon = toneIcons[tone]
     const Component = href ? "a" : "article"
 
@@ -26,7 +26,7 @@ function Card({ title, value, tone = "primary", featured = false, isLoading = fa
             <div className="card-value">
                 {isLoading
                     ? <Loading variant="value" />
-                    : Number.isFinite(value) ? (hideValue ? "XXXXX" : formatCurrency(value)) : "Unavailable"}
+                    : hideValue ? "XXXXX" : valueLabel || (Number.isFinite(value) ? formatCurrency(value) : "Unavailable")}
             </div>
             {children}
         </Component>

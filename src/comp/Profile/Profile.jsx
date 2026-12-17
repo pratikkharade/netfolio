@@ -1,19 +1,30 @@
-import { Database, Moon, Palette, Sun } from "lucide-react"
+import { Database, Globe2, Moon, Palette, Sun } from "lucide-react"
 import Date from "../Date/Date.jsx"
 import Logout from "../Logout/Logout.jsx"
 import "./Profile.css"
 
-export default function Profile({ date, isLoading, hasError, setIsAuthenticated, theme, onThemeChange }) {
+export default function Profile({ date, isLoading, hasError, setIsAuthenticated, theme, onThemeChange, portfolio, onPortfolioChange }) {
+    const isIndiaPortfolio = portfolio === "india"
+
     return (
         <section className="profile-view" aria-labelledby="profile-title">
             <div className="profile-heading">
                 <div>
                     <p className="section-eyebrow">PROFILE</p>
-                    <h1 id="profile-title">Settings</h1>
+                    <div className="page-title-row"><h1 id="profile-title">Settings</h1><span className={isIndiaPortfolio ? "india-page-flag" : "us-page-flag"} role="img" aria-label={isIndiaPortfolio ? "India portfolio" : "United States portfolio"}>{isIndiaPortfolio ? "🇮🇳" : "🇺🇸"}</span></div>
                 </div>
             </div>
 
             <div className="profile-panel">
+                <div className="profile-setting-row profile-region-row">
+                    <span className="profile-setting-icon" aria-hidden="true"><Globe2 size={19} /></span>
+                    <div className="profile-setting-copy">
+                        <strong>Region</strong>
+                        <button type="button" className="profile-region-switch" onClick={() => onPortfolioChange(portfolio === "us" ? "india" : "us")}>Switch to {portfolio === "us" ? "India" : "US"}</button>
+                    </div>
+                    <span className="profile-current-region">{portfolio === "us" ? "United States" : "India"}</span>
+                </div>
+
                 <div className="profile-setting-row">
                     <span className="profile-setting-icon" aria-hidden="true"><Database size={19} /></span>
                     <div className="profile-setting-copy">

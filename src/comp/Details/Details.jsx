@@ -22,7 +22,7 @@ function Details({ categories, netWorth, totalAssets, totalLiabilities, isLoadin
         <section className="accounts-view" aria-labelledby="accounts-view-title">
             <div className="accounts-view-heading">
                 <p className="section-eyebrow">PORTFOLIO</p>
-                <h1 id="accounts-view-title">Accounts</h1>
+                <div className="page-title-row"><h1 id="accounts-view-title">Accounts</h1><span className="us-page-flag" role="img" aria-label="United States portfolio">🇺🇸</span></div>
             </div>
 
             <div className="accounts-summary-grid" aria-label="Account totals">

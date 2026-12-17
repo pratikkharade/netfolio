@@ -3,16 +3,30 @@
     z-index: 40;
     padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid var(--border);
-    background: var(--chrome-bg);
+    background: var(--surface);
     backdrop-filter: blur(18px);
 }
 
 .bottom-nav {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     width: min(100%, 680px);
     min-height: 66px;
     margin: 0 auto;
+}
+
+.bottom-nav-highlight {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: calc((100% / 5) * var(--active-index) + 2px);
+    width: calc((100% / 5) - 4px);
+    border-radius: 14px;
+    background: var(--accent-soft);
+    pointer-events: none;
+    transition: left 280ms cubic-bezier(.22, 1, .36, 1), background-color 160ms ease;
+    will-change: left;
 }
 
 .bottom-nav button {
@@ -23,29 +37,19 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    padding: 8px 12px;
+    padding: 8px 10px;
     border: 0;
     color: var(--text-muted);
     font-size: 0.72rem;
     font-weight: 650;
     background: transparent;
     cursor: pointer;
-    transition: color 160ms ease, background-color 160ms ease;
+    transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
     white-space: nowrap;
 }
 
 .bottom-nav button::before {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 52px;
-    height: 3px;
-    border-radius: 0 0 4px 4px;
-    content: "";
-    background: var(--accent);
-    opacity: 0;
-    transform: translateX(-50%) scaleX(0.5);
-    transition: opacity 160ms ease, transform 180ms ease;
+    display: none;
 }
 
 .bottom-nav button:hover {
@@ -55,11 +59,18 @@
 
 .bottom-nav button.is-active {
     color: var(--accent);
+    background: transparent;
 }
 
-.bottom-nav button.is-active::before {
-    opacity: 1;
-    transform: translateX(-50%) scaleX(1);
+.bottom-nav button:disabled {
+    color: var(--text-muted);
+    cursor: not-allowed;
+    opacity: .48;
+}
+
+.bottom-nav button:disabled:hover {
+    color: var(--text-muted);
+    background: transparent;
 }
 
 @media (max-width: 560px) {
@@ -70,7 +81,9 @@
     .bottom-nav button {
         flex-direction: column;
         gap: 3px;
-        padding: 7px 4px 5px;
+        min-height: 54px;
+        margin: 4px 2px;
+        padding: 6px 4px;
         font-size: 0.65rem;
     }
 }
@@ -88,7 +101,7 @@
         overflow: hidden;
         border: 1px solid var(--border);
         border-radius: 16px;
-        background: var(--chrome-surface);
+        background: var(--surface);
         box-shadow: 0 16px 42px var(--shadow-color);
         backdrop-filter: blur(18px);
     }

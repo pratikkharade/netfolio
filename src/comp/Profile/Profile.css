@@ -32,6 +32,29 @@
     text-align: left;
 }
 
+.profile-current-region {
+    flex: 0 0 auto;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.profile-region-switch {
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    color: var(--accent);
+    font-size: .73rem;
+    font-weight: 700;
+    background: transparent;
+    cursor: pointer;
+}
+
+.profile-region-switch:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
 .profile-setting-icon {
     display: inline-flex;
     width: 38px;
@@ -145,6 +168,11 @@
     .profile-theme-row {
         align-items: flex-start;
         flex-wrap: wrap;
+    }
+
+    .profile-current-region {
+        max-width: 100px;
+        text-align: right;
     }
 
     .profile-theme-row .theme-options {

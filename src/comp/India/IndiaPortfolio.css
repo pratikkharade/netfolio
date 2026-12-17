@@ -1,0 +1,81 @@
+.india-view { --deposit-card-border: #385477; --deposit-card-background: #0f1b2e; --deposit-card-header-start: #172a49; --deposit-card-header-end: #1c3356; --deposit-card-text: #e2e8f0; --deposit-card-muted: #9cb1cc; --deposit-card-icon-background: rgba(96, 165, 250, .16); --deposit-card-divider: #2b405e; width: min(100%, 720px); margin: 0 auto; }
+:root[data-theme="light"] .india-view { --deposit-card-border: #b9d3f5; --deposit-card-background: #ffffff; --deposit-card-header-start: #f4f8ff; --deposit-card-header-end: #eaf3ff; --deposit-card-text: #10204a; --deposit-card-muted: #53647e; --deposit-card-icon-background: #dbeafe; --deposit-card-divider: #d7e3f3; }
+.india-heading { margin-bottom: 20px; }
+.india-heading .section-eyebrow { margin-bottom: 6px; }
+.india-title-row { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+.india-page-flag { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; font-size: 2rem; line-height: 1; }
+.india-summary { display: grid; gap: 7px; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--accent-soft), var(--surface)); }
+.india-summary-button { width: 100%; color: inherit; text-align: left; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease; }
+.india-summary-button:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+.india-summary-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text-muted); font-size: .78rem; font-weight: 650; }
+.india-summary strong { color: var(--text-primary); font-size: clamp(1.55rem, 4vw, 2.15rem); letter-spacing: -.04em; }
+.india-summary small { display: inline-flex; align-items: center; gap: 3px; color: var(--asset); font-size: .76rem; font-weight: 700; }
+.india-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+.india-stat-grid .india-summary { padding: 18px; background: var(--surface); }
+.india-stat-grid .india-summary strong { font-size: 1.25rem; }
+.india-panel { margin-top: 18px; padding: 18px 18px 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.india-panel h2 { margin-bottom: 13px; }
+.india-row, .india-breakdown span { display: flex; min-height: 58px; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); color: var(--text-secondary); }
+.india-row:first-of-type, .india-breakdown span:first-child { border-top: 0; }
+.india-row svg, .india-breakdown svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--accent); }
+.india-row > span { display: grid; flex: 1; gap: 3px; min-width: 0; color: var(--text-primary); font-size: .88rem; }
+.india-row small { color: var(--asset); font-size: .72rem; }
+.india-row strong, .india-breakdown strong { margin-left: auto; color: var(--text-primary); font-size: .84rem; }
+.india-state { margin: 0; color: var(--text-muted); font-size: .84rem; }
+.india-fds-section { overflow: hidden; margin-top: 18px; border: 1px solid var(--deposit-card-border); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--deposit-card-header-start), var(--deposit-card-header-end)); }
+.india-fds-heading { display: flex; align-items: center; gap: 11px; padding: 18px 18px 12px; color: var(--deposit-card-text); }
+.india-fds-heading > svg { width: 28px; height: 28px; flex: 0 0 auto; color: var(--accent); }
+.india-fds-heading h2 { margin-bottom: 0; color: inherit; }
+.india-amount-eyebrow { color: var(--accent); font-size: .63rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+.india-fds-balance { display: grid; grid-template-columns: auto 1fr auto; width: calc(100% - 20px); align-items: center; gap: 14px; margin: 0 10px 10px; padding: 18px; border: 1px solid var(--deposit-card-border); border-radius: 14px; color: inherit; background: var(--deposit-card-background); text-align: left; cursor: pointer; }
+.india-fds-icon { display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border-radius: 14px; color: var(--accent); background: var(--deposit-card-icon-background); }
+.india-fds-icon svg { width: 28px; height: 28px; }
+.india-fds-balance > span:nth-of-type(2) { display: grid; gap: 5px; }
+.india-fds-balance strong { color: var(--deposit-card-text); font-size: clamp(1.45rem, 6vw, 2.1rem); line-height: 1.1; letter-spacing: -.04em; }
+.india-fds-balance > svg { color: var(--deposit-card-muted); }
+.india-fds-expandable { max-height: 0; overflow: hidden; visibility: hidden; opacity: 0; transition: max-height 360ms ease, opacity 220ms ease, visibility 0s linear 360ms; }
+.india-fds-section.is-open .india-fds-expandable { max-height: 5000px; visibility: visible; opacity: 1; transition: max-height 420ms ease, opacity 220ms ease 70ms, visibility 0s; }
+.india-fds-content { display: grid; gap: 12px; padding: 0 10px 10px; }
+.india-fds-list-actions { display: flex; justify-content: flex-end; }
+.india-fds-list-actions button { min-height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 9px; color: var(--accent); font-size: .72rem; font-weight: 700; background: var(--surface); cursor: pointer; }
+.india-fds-list-actions button:hover { border-color: var(--accent); background: var(--accent-soft); }
+.india-ppf-section { overflow: hidden; border: 1px solid var(--deposit-card-border); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--deposit-card-header-start), var(--deposit-card-header-end)); }
+.india-ppf-heading { display: flex; align-items: center; gap: 11px; padding: 18px; color: var(--deposit-card-text); }
+.india-ppf-heading > svg { width: 28px; height: 28px; color: var(--accent); }
+.india-ppf-heading h2 { color: inherit; }
+.india-ppf-card { margin: 0 10px 10px; overflow: hidden; border: 1px solid var(--deposit-card-border); border-radius: 14px; background: var(--deposit-card-background); }
+.india-ppf-balance { display: grid; grid-template-columns: auto 1fr auto; width: 100%; align-items: center; gap: 14px; padding: 18px; border: 0; color: inherit; text-align: left; cursor: pointer; }
+.india-ppf-icon { display: inline-flex; width: 54px; height: 54px; align-items: center; justify-content: center; border-radius: 14px; color: var(--accent); background: var(--deposit-card-icon-background); }
+.india-ppf-icon svg { width: 28px; height: 28px; }
+.india-ppf-balance > span:nth-of-type(2) { display: grid; gap: 5px; }
+.india-ppf-details span { color: var(--deposit-card-muted); font-size: .74rem; font-weight: 650; }
+.india-ppf-balance strong { color: var(--deposit-card-text); font-size: clamp(1.45rem, 6vw, 2.1rem); line-height: 1.1; letter-spacing: -.04em; }
+.india-ppf-balance > svg { color: var(--deposit-card-muted); }
+.india-ppf-expandable { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 280ms ease, opacity 180ms ease; }
+.india-ppf-card.is-open .india-ppf-expandable { max-height: 240px; opacity: 1; transition: max-height 320ms ease, opacity 220ms ease 60ms; }
+.india-ppf-expandable .india-state { padding: 0 18px 18px; }
+.india-ppf-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px 12px; border-top: 1px solid var(--deposit-card-divider); }
+.india-ppf-details > div { display: grid; min-width: 0; gap: 6px; padding: 0 12px; border-left: 1px solid var(--deposit-card-divider); }
+.india-ppf-details > div:first-child { padding-left: 0; border-left: 0; }
+.india-ppf-details > div:nth-child(3) { padding-left: 0; padding-top: 14px; border-left: 0; border-top: 1px solid var(--deposit-card-divider); }
+.india-ppf-details > div:last-child { padding-top: 14px; border-top: 1px solid var(--deposit-card-divider); }
+.india-ppf-details strong { overflow: hidden; color: var(--deposit-card-text); font-size: .92rem; text-overflow: ellipsis; white-space: nowrap; }
+.india-deposit-card { overflow: hidden; border: 1px solid var(--deposit-card-border); border-radius: var(--radius-lg); background: var(--deposit-card-background); }
+.india-deposit-card.is-open { border-color: #2563eb; }
+.india-deposit-toggle { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto; width: 100%; min-height: 88px; align-items: center; gap: 15px; padding: 16px; border: 0; color: var(--deposit-card-text); background: linear-gradient(135deg, var(--deposit-card-header-start), var(--deposit-card-header-end)); text-align: left; cursor: pointer; }
+.india-deposit-toggle > svg:first-child { width: 34px; height: 34px; padding: 8px; border-radius: 10px; color: var(--accent); background: var(--deposit-card-icon-background); }
+.india-deposit-toggle > svg:last-child { color: var(--deposit-card-muted); }
+.india-deposit-toggle > span { display: grid; min-width: 0; gap: 4px; }
+.india-deposit-toggle small, .india-deposit-details dt { color: var(--deposit-card-muted); font-size: .7rem; font-weight: 650; }
+.india-deposit-toggle strong { overflow: hidden; color: var(--deposit-card-text); font-size: .86rem; text-overflow: ellipsis; white-space: nowrap; }
+.india-deposit-expandable { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 280ms ease, opacity 180ms ease; }
+.india-deposit-card.is-open .india-deposit-expandable { max-height: 360px; opacity: 1; transition: max-height 320ms ease, opacity 220ms ease 60ms; }
+.india-deposit-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0 16px 16px; border-top: 1px solid var(--deposit-card-divider); background: var(--deposit-card-background); }
+.india-deposit-details > div { display: grid; gap: 5px; min-height: 68px; padding: 14px 0; border-bottom: 1px solid var(--deposit-card-divider); }
+.india-deposit-details > div:nth-last-child(-n + 2) { border-bottom: 0; }
+.india-deposit-details > div:nth-child(odd) { padding-right: 14px; border-right: 1px solid var(--deposit-card-divider); }
+.india-deposit-details > div:nth-child(even) { padding-left: 14px; }
+.india-deposit-details dd { margin: 0; color: var(--deposit-card-text); font-size: .86rem; font-weight: 700; word-break: break-word; }
+@media (max-width: 560px) { .india-deposit-toggle { grid-template-columns: 30px repeat(3, minmax(0, 1fr)) 18px; min-height: 76px; gap: 7px; padding: 12px 10px; } .india-deposit-toggle > svg:first-child { width: 30px; height: 30px; padding: 7px; } .india-deposit-toggle small { font-size: .58rem; } .india-deposit-toggle strong { font-size: .7rem; } .india-deposit-toggle > span:nth-of-type(3) strong { white-space: normal; line-height: 1.2; } }
+@media (max-width: 420px) { .india-ppf-balance { padding: 14px; } .india-ppf-icon { width: 46px; height: 46px; } .india-ppf-details { padding: 14px 10px; } .india-ppf-details > div { padding: 0 9px; } .india-ppf-details span { font-size: .63rem; } .india-ppf-details strong { font-size: .8rem; } }
+@media (max-width: 560px) { .india-stat-grid { grid-template-columns: 1fr; } }

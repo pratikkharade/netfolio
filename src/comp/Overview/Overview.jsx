@@ -12,7 +12,7 @@ export default function Overview({ netWorth, totalAssets, totalLiabilities, isLo
         <section className="overview-view" aria-labelledby="overview-title">
             <div className="overview-heading">
                 <p className="section-eyebrow">OVERVIEW</p>
-                <h1 id="overview-title">Pratik's Finances</h1>
+                <div className="page-title-row"><h1 id="overview-title">Pratik's Finances</h1><span className="us-page-flag" role="img" aria-label="United States portfolio">🇺🇸</span></div>
             </div>
 
             <div className="summary-grid">

@@ -87,9 +87,9 @@ export default function Goals({ definitions, accounts, metrics, status, error, h
             <div className="goals-heading">
                 <div>
                     <p className="section-eyebrow">PLANNING</p>
-                    <h1 id="goals-view-title">Financial Goals</h1>
+                    <div className="goals-title-row"><h1 id="goals-view-title">Financial Goals</h1><span className="goals-source-badge">Active Goals: <strong>{goals.length}</strong></span></div>
                 </div>
-                <span className="goals-source-badge">Active Goals: <strong>{goals.length}</strong></span>
+                <span className="us-page-flag" role="img" aria-label="United States portfolio">🇺🇸</span>
             </div>
 
             {status === "loading" ? (

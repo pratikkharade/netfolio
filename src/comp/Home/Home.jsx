@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { AlertCircle, Clock3, RefreshCw } from "lucide-react"
-import { data_url, goals_url, loan_history_url, loan_summary_url } from "../../config.jsx"
+import { data_url, goals_url, india_deposits_fds_url, india_deposits_ppf_url, india_savings_url, loan_history_url, loan_summary_url } from "../../config.jsx"
 import { getTotalByType } from "../helpers.jsx"
 import BottomNav from "../BottomNav/BottomNav.jsx"
 import Details from "../Details/Details.jsx"
 import Goals from "../Goals/Goals.jsx"
 import { parseGoalsCSV } from "../Goals/goalsData.js"
 import Header from "../Header/Header.jsx"
+import IndiaPortfolio from "../India/IndiaPortfolio.jsx"
 import LoanDetails from "../Loan/LoanDetails.jsx"
 import Overview from "../Overview/Overview.jsx"
 import Profile from "../Profile/Profile.jsx"
@@ -25,16 +26,30 @@ const EMPTY_CATEGORIES = {
 }
 
 const VALUES_HIDDEN_KEY = "netfolio-values-hidden"
-const VIEW_HASHES = {
+const PORTFOLIO_KEY = "netfolio-active-portfolio"
+const US_VIEW_HASHES = {
     home: "#home",
     accounts: "#accounts",
     goals: "#goals",
     loan: "#auto-loan",
     profile: "#profile",
 }
+const INDIA_VIEW_HASHES = {
+    home: "#india-home",
+    savings: "#india-savings",
+    deposits: "#india-deposits",
+    investments: "#india-investments",
+    profile: "#india-profile",
+}
 
-function getViewFromHash() {
-    return Object.entries(VIEW_HASHES).find(([, hash]) => hash === window.location.hash)?.[0] || "home"
+function getRouteFromHash() {
+    const indiaView = Object.entries(INDIA_VIEW_HASHES).find(([, hash]) => hash === window.location.hash)?.[0]
+    if (indiaView) return { portfolio: "india", view: indiaView }
+
+    const usView = Object.entries(US_VIEW_HASHES).find(([, hash]) => hash === window.location.hash)?.[0]
+    if (usView) return { portfolio: "us", view: usView }
+
+    return { portfolio: localStorage.getItem(PORTFOLIO_KEY) === "india" ? "india" : "us", view: "home" }
 }
 
 function createEmptyCategories() {
@@ -61,6 +76,55 @@ function parsePortfolioCSV(rawData) {
     return { accounts, updatedAt }
 }
 
+function parseIndiaSavingsCSV(rawData) {
+    return parseCSV(rawData)
+        .slice(1)
+        .filter((row) => row.some((cell) => cell.trim()))
+        .map((row) => {
+            const balanceSource = row[1]?.trim() || ""
+            const balance = Number.parseFloat(balanceSource.replace(/[^\d.-]/g, ""))
+            return {
+                bank: row[0]?.trim() || "Unnamed account",
+                balance: Number.isFinite(balance) ? balance : null,
+                balanceSource,
+            }
+        })
+}
+
+function parseIndiaDepositsCSV(rawData) {
+    return parseCSV(rawData)
+        .slice(1)
+        .filter((row) => row.some((cell) => cell.trim()))
+        .map((row) => {
+            const initialBalanceSource = row[2]?.trim() || ""
+            const initialBalance = Number.parseFloat(initialBalanceSource.replace(/[^\d.-]/g, ""))
+            return {
+                owner: row[0]?.trim() || "Unnamed owner",
+                fixedDepositNumber: row[1]?.trim() || "—",
+                initialBalance: Number.isFinite(initialBalance) ? initialBalance : null,
+                initialBalanceSource,
+                maturityAmount: row[3]?.trim() || "—",
+                totalInterest: row[4]?.trim() || "—",
+                maturityDate: row[5]?.trim() || "—",
+                interestRate: row[6]?.trim() || "—",
+            }
+        })
+}
+
+function parseIndiaPpfCSV(rawData) {
+    return parseCSV(rawData)
+        .slice(1)
+        .filter((row) => row.some((cell) => cell.trim()))
+        .map((row) => {
+            const amountSource = row[2]?.trim() || ""
+            const amount = Number.parseFloat(amountSource.replace(/[^\d.-]/g, ""))
+            return {
+                transaction: row[1]?.trim().toLowerCase() || "",
+                amount: Number.isFinite(amount) ? amount : 0,
+            }
+        })
+}
+
 async function fetchCSV(url, signal) {
     const separator = url.includes("?") ? "&" : "?"
     const response = await fetch(`${url}${separator}t=${Date.now()}`, {
@@ -85,22 +149,37 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
     const [goalDefinitions, setGoalDefinitions] = useState([])
     const [goalsStatus, setGoalsStatus] = useState("loading")
     const [goalsError, setGoalsError] = useState("")
+    const [indiaSavings, setIndiaSavings] = useState([])
+    const [indiaSavingsStatus, setIndiaSavingsStatus] = useState("loading")
+    const [indiaSavingsError, setIndiaSavingsError] = useState("")
+    const [indiaDeposits, setIndiaDeposits] = useState([])
+    const [indiaDepositsStatus, setIndiaDepositsStatus] = useState("loading")
+    const [indiaDepositsError, setIndiaDepositsError] = useState("")
+    const [indiaPpfTransactions, setIndiaPpfTransactions] = useState([])
+    const [indiaPpfStatus, setIndiaPpfStatus] = useState("loading")
+    const [indiaPpfError, setIndiaPpfError] = useState("")
     const [hideValues, setHideValues] = useState(
         () => localStorage.getItem(VALUES_HIDDEN_KEY) === "true"
     )
     const [isUnlockOpen, setIsUnlockOpen] = useState(false)
-    const [activeView, setActiveView] = useState(getViewFromHash)
+    const initialRoute = getRouteFromHash()
+    const [portfolio, setPortfolio] = useState(initialRoute.portfolio)
+    const [activeView, setActiveView] = useState(initialRoute.view)
     const [showUpdateToast, setShowUpdateToast] = useState(false)
 
     useEffect(() => {
-        const handleHashChange = () => setActiveView(getViewFromHash())
+        const handleHashChange = () => {
+            const route = getRouteFromHash()
+            setPortfolio(route.portfolio)
+            setActiveView(route.view)
+        }
         window.addEventListener("hashchange", handleHashChange)
         return () => window.removeEventListener("hashchange", handleHashChange)
     }, [])
 
     useEffect(() => {
         contentRef.current?.scrollTo({ top: 0, behavior: "auto" })
-    }, [activeView])
+    }, [activeView, portfolio])
 
     useEffect(() => {
         const controller = new AbortController()
@@ -170,6 +249,54 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
                 setGoalsError(fetchError.message || "Check the goals tab and refresh again.")
             })
 
+        fetchCSV(india_savings_url, controller.signal)
+            .then(parseIndiaSavingsCSV)
+            .then((nextIndiaSavings) => {
+                if (isCancelled) return
+
+                setIndiaSavings(nextIndiaSavings)
+                setIndiaSavingsStatus("success")
+                setIndiaSavingsError("")
+            })
+            .catch((fetchError) => {
+                if (fetchError.name === "AbortError") return
+                setIndiaSavings([])
+                setIndiaSavingsStatus("error")
+                setIndiaSavingsError("We couldn’t load India savings.")
+            })
+
+        fetchCSV(india_deposits_fds_url, controller.signal)
+            .then(parseIndiaDepositsCSV)
+            .then((nextIndiaDeposits) => {
+                if (isCancelled) return
+
+                setIndiaDeposits(nextIndiaDeposits)
+                setIndiaDepositsStatus("success")
+                setIndiaDepositsError("")
+            })
+            .catch((fetchError) => {
+                if (fetchError.name === "AbortError") return
+                setIndiaDeposits([])
+                setIndiaDepositsStatus("error")
+                setIndiaDepositsError("We couldn’t load fixed deposits.")
+            })
+
+        fetchCSV(india_deposits_ppf_url, controller.signal)
+            .then(parseIndiaPpfCSV)
+            .then((nextPpfTransactions) => {
+                if (isCancelled) return
+
+                setIndiaPpfTransactions(nextPpfTransactions)
+                setIndiaPpfStatus("success")
+                setIndiaPpfError("")
+            })
+            .catch((fetchError) => {
+                if (fetchError.name === "AbortError") return
+                setIndiaPpfTransactions([])
+                setIndiaPpfStatus("error")
+                setIndiaPpfError("We couldn’t load PPF transactions.")
+            })
+
         return () => {
             isCancelled = true
             controller.abort()
@@ -196,6 +323,12 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
         setLoanError("")
         setGoalsStatus("loading")
         setGoalsError("")
+        setIndiaSavingsStatus("loading")
+        setIndiaSavingsError("")
+        setIndiaDepositsStatus("loading")
+        setIndiaDepositsError("")
+        setIndiaPpfStatus("loading")
+        setIndiaPpfError("")
         setRequestKey((key) => key + 1)
     }
 
@@ -210,7 +343,8 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
     }
 
     const handleNavigate = (view) => {
-        const nextHash = VIEW_HASHES[view]
+        const viewHashes = portfolio === "india" ? INDIA_VIEW_HASHES : US_VIEW_HASHES
+        const nextHash = viewHashes[view]
         if (window.location.hash === nextHash) {
             setActiveView(view)
             return
@@ -219,7 +353,15 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
         window.location.hash = nextHash
     }
 
-    const showPortfolioError = status === "error" && (activeView === "home" || activeView === "accounts")
+    const handlePortfolioChange = (nextPortfolio) => {
+        localStorage.setItem(PORTFOLIO_KEY, nextPortfolio)
+        const nextHash = nextPortfolio === "india" ? INDIA_VIEW_HASHES.home : US_VIEW_HASHES.home
+        setPortfolio(nextPortfolio)
+        setActiveView("home")
+        window.location.hash = nextHash
+    }
+
+    const showPortfolioError = portfolio === "us" && status === "error" && (activeView === "home" || activeView === "accounts")
 
     return (
         <div className="home-container">
@@ -228,6 +370,7 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
                 onRefresh={handleRefresh}
                 hideValues={hideValues}
                 onToggleValues={handleToggleValues}
+                homeHash={portfolio === "india" ? INDIA_VIEW_HASHES.home : US_VIEW_HASHES.home}
             />
 
             <main id="app-content" className="app-main" ref={contentRef}>
@@ -246,6 +389,21 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
                                 Try again
                             </button>
                         </section>
+                    ) : portfolio === "india" && activeView !== "profile" ? (
+                        <IndiaPortfolio
+                            view={activeView}
+                            hideValues={hideValues}
+                            onNavigate={handleNavigate}
+                            savingsAccounts={indiaSavings}
+                            savingsStatus={indiaSavingsStatus}
+                            savingsError={indiaSavingsError}
+                            deposits={indiaDeposits}
+                            depositsStatus={indiaDepositsStatus}
+                            depositsError={indiaDepositsError}
+                            ppfTransactions={indiaPpfTransactions}
+                            ppfStatus={indiaPpfStatus}
+                            ppfError={indiaPpfError}
+                        />
                     ) : activeView === "home" ? (
                         <Overview
                             netWorth={netWorth}
@@ -282,7 +440,7 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
                         <section className="loan-page" aria-labelledby="auto-loan-page-title">
                             <div className="loan-page-heading">
                                 <p className="section-eyebrow">FINANCING</p>
-                                <h1 id="auto-loan-page-title">Auto Loan</h1>
+                                <div className="page-title-row"><h1 id="auto-loan-page-title">Auto Loan</h1><span className="us-page-flag" role="img" aria-label="United States portfolio">🇺🇸</span></div>
                             </div>
                             <LoanDetails
                                 loanData={loanData}
@@ -299,12 +457,14 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
                             setIsAuthenticated={setIsAuthenticated}
                             theme={theme}
                             onThemeChange={onThemeChange}
+                            portfolio={portfolio}
+                            onPortfolioChange={handlePortfolioChange}
                         />
                     )}
                 </div>
             </main>
 
-            <BottomNav activeView={activeView} onNavigate={handleNavigate} />
+            <BottomNav activeView={activeView} onNavigate={handleNavigate} portfolio={portfolio} />
 
             {showUpdateToast && (
                 <div className="update-toast" role="status" aria-live="polite">
