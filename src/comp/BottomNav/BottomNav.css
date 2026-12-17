@@ -74,7 +74,24 @@
 }
 
 @media (max-width: 560px) {
+    .bottom-nav-shell {
+        position: absolute;
+        right: 12px;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        left: 12px;
+        z-index: 60;
+        width: auto;
+        margin: 0;
+        padding-bottom: 0;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: var(--chrome-surface);
+        box-shadow: 0 16px 38px var(--shadow-color);
+        backdrop-filter: blur(20px) saturate(150%);
+    }
+
     .bottom-nav {
+        width: 100%;
         min-height: 62px;
     }
 

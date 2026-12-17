@@ -10,7 +10,7 @@
 .india-summary-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text-muted); font-size: .78rem; font-weight: 650; }
 .india-summary strong { color: var(--text-primary); font-size: clamp(1.55rem, 4vw, 2.15rem); letter-spacing: -.04em; }
 .india-summary small { display: inline-flex; align-items: center; gap: 3px; color: var(--asset); font-size: .76rem; font-weight: 700; }
-.india-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+.india-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
 .india-stat-grid .india-summary { padding: 18px; background: var(--surface); }
 .india-stat-grid .india-summary strong { font-size: 1.25rem; }
 .india-panel { margin-top: 18px; padding: 18px 18px 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
@@ -78,4 +78,4 @@
 .india-deposit-details dd { margin: 0; color: var(--deposit-card-text); font-size: .86rem; font-weight: 700; word-break: break-word; }
 @media (max-width: 560px) { .india-deposit-toggle { grid-template-columns: 30px repeat(3, minmax(0, 1fr)) 18px; min-height: 76px; gap: 7px; padding: 12px 10px; } .india-deposit-toggle > svg:first-child { width: 30px; height: 30px; padding: 7px; } .india-deposit-toggle small { font-size: .58rem; } .india-deposit-toggle strong { font-size: .7rem; } .india-deposit-toggle > span:nth-of-type(3) strong { white-space: normal; line-height: 1.2; } }
 @media (max-width: 420px) { .india-ppf-balance { padding: 14px; } .india-ppf-icon { width: 46px; height: 46px; } .india-ppf-details { padding: 14px 10px; } .india-ppf-details > div { padding: 0 9px; } .india-ppf-details span { font-size: .63rem; } .india-ppf-details strong { font-size: .8rem; } }
-@media (max-width: 560px) { .india-stat-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .india-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
