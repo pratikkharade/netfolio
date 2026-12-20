@@ -3,7 +3,7 @@
 .india-heading { margin-bottom: 20px; }
 .india-heading .section-eyebrow { margin-bottom: 6px; }
 .india-title-row { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
-.india-page-flag { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; font-size: 2rem; line-height: 1; }
+.india-page-flag { display: inline-flex; width: 32px; height: 32px; padding: 0; border: 0; align-items: center; justify-content: center; background: transparent; color: inherit; font-size: 2rem; line-height: 1; cursor: pointer; }
 .india-summary { display: grid; gap: 7px; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--accent-soft), var(--surface)); }
 .india-summary-button { width: 100%; color: inherit; text-align: left; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease; }
 .india-summary-button:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }

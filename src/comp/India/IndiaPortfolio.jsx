@@ -69,8 +69,8 @@ function RingIcon(props) {
     </svg>
 }
 
-function PageHeader({ eyebrow, title }) {
-    return <div className="india-heading"><p className="section-eyebrow">{eyebrow}</p><div className="india-title-row"><h1>{title}</h1><span className="india-page-flag" role="img" aria-label="India portfolio" title="India portfolio">🇮🇳</span></div></div>
+function PageHeader({ eyebrow, title, onPortfolioChange }) {
+    return <div className="india-heading"><p className="section-eyebrow">{eyebrow}</p><div className="india-title-row"><h1>{title}</h1><button type="button" className="india-page-flag" aria-label="Double-click to switch to US portfolio" title="Double-click to switch to US" onDoubleClick={() => onPortfolioChange("us")}>🇮🇳</button></div></div>
 }
 
 function Summary({ label, value, change, onClick }) {
@@ -80,19 +80,19 @@ function Summary({ label, value, change, onClick }) {
         : <article className="india-summary">{content}</article>
 }
 
-function IndiaHome({ hideValues, onNavigate, savingsTotal, depositsTotal, ppfBalance, investmentsTotal }) {
+function IndiaHome({ hideValues, onNavigate, savingsTotal, depositsTotal, ppfBalance, investmentsTotal, onPortfolioChange }) {
     const netWorth = savingsTotal + depositsTotal + ppfBalance + investmentsTotal
 
-    return <section className="india-view"><PageHeader eyebrow="OVERVIEW" title="Pratik's Finances" />
+    return <section className="india-view"><PageHeader eyebrow="OVERVIEW" title="Pratik's Finances" onPortfolioChange={onPortfolioChange} />
         <Card title="Net worth" valueLabel={formatIndianCurrency(netWorth)} tone="primary" featured hideValue={hideValues} />
         <div className="india-stat-grid"><Summary label="Savings" value={hideValues ? "XXXXX" : formatIndianCurrency(savingsTotal)} onClick={() => onNavigate("savings")} /><Summary label="Fixed deposits" value={hideValues ? "XXXXX" : formatIndianCurrency(depositsTotal)} onClick={() => onNavigate("deposits")} /><Summary label="PPF" value={hideValues ? "XXXXX" : formatIndianCurrency(ppfBalance)} onClick={() => onNavigate("deposits")} /><Summary label="Investments" value={hideValues ? "XXXXX" : formatIndianCurrency(investmentsTotal)} onClick={() => onNavigate("investments")} /></div>
     </section>
 }
 
-function Savings({ hideValues, accounts, status, error }) {
+function Savings({ hideValues, accounts, status, error, onPortfolioChange }) {
     const total = accounts.reduce((sum, account) => sum + (account.balance || 0), 0)
 
-    return <section className="india-view"><PageHeader eyebrow="CASH RESERVES" title="Savings" /><Summary label="Total savings" value={hideValues ? "XXXXX" : formatIndianCurrency(total)} /><section className="india-panel"><h2>My savings accounts</h2>{status === "loading" ? <p className="india-state">Loading savings accounts…</p> : status === "error" ? <p className="india-state">{error}</p> : accounts.map((account, index) => <div className="india-row" key={`${account.bank}-${index}`}><CircleDollarSign /><span>{account.bank}</span><strong>{hideValues ? "XXXXX" : formatIndianCurrency(account.balance, account.balanceSource)}</strong></div>)}</section></section>
+    return <section className="india-view"><PageHeader eyebrow="CASH RESERVES" title="Savings" onPortfolioChange={onPortfolioChange} /><Summary label="Total savings" value={hideValues ? "XXXXX" : formatIndianCurrency(total)} /><section className="india-panel"><h2>My savings accounts</h2>{status === "loading" ? <p className="india-state">Loading savings accounts…</p> : status === "error" ? <p className="india-state">{error}</p> : accounts.map((account, index) => <div className="india-row" key={`${account.bank}-${index}`}><CircleDollarSign /><span>{account.bank}</span><strong>{hideValues ? "XXXXX" : formatIndianCurrency(account.balance, account.balanceSource)}</strong></div>)}</section></section>
 }
 
 function DepositCard({ deposit, hideValues, isOpen, onToggle }) {
@@ -138,7 +138,7 @@ function PpfSection({ hideValues, transactions, status, error }) {
     </section>
 }
 
-function Deposits({ hideValues, deposits, status, error, ppfTransactions, ppfStatus, ppfError }) {
+function Deposits({ hideValues, deposits, status, error, ppfTransactions, ppfStatus, ppfError, onPortfolioChange }) {
     const [expandedDeposits, setExpandedDeposits] = useState(() => new Set())
     const [isFdsOpen, setIsFdsOpen] = useState(false)
     const total = deposits.reduce((sum, deposit) => sum + (deposit.initialBalance || 0), 0)
@@ -159,7 +159,7 @@ function Deposits({ hideValues, deposits, status, error, ppfTransactions, ppfSta
         setExpandedDeposits(areAllExpanded ? new Set() : new Set(depositIds))
     }
 
-    return <section className="india-view"><PageHeader eyebrow="GUARANTEED RETURNS" title="Deposits" /><PpfSection hideValues={hideValues} transactions={ppfTransactions} status={ppfStatus} error={ppfError} /><section className={`india-fds-section ${isFdsOpen ? "is-open" : ""}`}><div className="india-fds-heading"><Coins aria-hidden="true" /><h2>Fixed Deposits ({sortedDeposits.length})</h2></div><button type="button" className="india-fds-balance" onClick={() => setIsFdsOpen((open) => !open)} aria-expanded={isFdsOpen}><span className="india-fds-icon" aria-hidden="true"><Coins /></span><span><span className="india-amount-eyebrow">Total FD Balances</span><strong>{hideValues ? "XXXXX" : formatIndianCurrency(total)}</strong></span>{isFdsOpen ? <ChevronUp aria-hidden="true" /> : <ChevronDown aria-hidden="true" />}</button><div className="india-fds-expandable" aria-hidden={!isFdsOpen} inert={!isFdsOpen}><div className="india-fds-content"><div className="india-fds-list-actions">{sortedDeposits.length > 0 && <button type="button" onClick={toggleAllDeposits}>{areAllExpanded ? "Collapse All" : "Expand All"}</button>}</div>{status === "loading" ? <p className="india-state">Loading fixed deposits…</p> : status === "error" ? <p className="india-state">{error}</p> : sortedDeposits.map((deposit, index) => { const id = depositIds[index]; return <DepositCard key={id} deposit={deposit} hideValues={hideValues} isOpen={expandedDeposits.has(id)} onToggle={() => toggleDeposit(id)} /> })}</div></div></section></section>
+    return <section className="india-view"><PageHeader eyebrow="GUARANTEED RETURNS" title="Deposits" onPortfolioChange={onPortfolioChange} /><PpfSection hideValues={hideValues} transactions={ppfTransactions} status={ppfStatus} error={ppfError} /><section className={`india-fds-section ${isFdsOpen ? "is-open" : ""}`}><div className="india-fds-heading"><Coins aria-hidden="true" /><h2>Fixed Deposits ({sortedDeposits.length})</h2></div><button type="button" className="india-fds-balance" onClick={() => setIsFdsOpen((open) => !open)} aria-expanded={isFdsOpen}><span className="india-fds-icon" aria-hidden="true"><Coins /></span><span><span className="india-amount-eyebrow">Total FD Balances</span><strong>{hideValues ? "XXXXX" : formatIndianCurrency(total)}</strong></span>{isFdsOpen ? <ChevronUp aria-hidden="true" /> : <ChevronDown aria-hidden="true" />}</button><div className="india-fds-expandable" aria-hidden={!isFdsOpen} inert={!isFdsOpen}><div className="india-fds-content"><div className="india-fds-list-actions">{sortedDeposits.length > 0 && <button type="button" onClick={toggleAllDeposits}>{areAllExpanded ? "Collapse All" : "Expand All"}</button>}</div>{status === "loading" ? <p className="india-state">Loading fixed deposits…</p> : status === "error" ? <p className="india-state">{error}</p> : sortedDeposits.map((deposit, index) => { const id = depositIds[index]; return <DepositCard key={id} deposit={deposit} hideValues={hideValues} isOpen={expandedDeposits.has(id)} onToggle={() => toggleDeposit(id)} /> })}</div></div></section></section>
 }
 
 function GoldCard({ title, value, hideValues, icon, children }) {
@@ -205,11 +205,11 @@ function GiipSection({ hideValues, data, status, error }) {
     </section>
 }
 
-function Investments({ hideValues, gold, status, error, giip, giipStatus, giipError }) {
-    return <section className="india-view"><PageHeader eyebrow="LONG-TERM GROWTH" title="Investments" /><div className="india-investment-stack"><GoldSection hideValues={hideValues} gold={gold} status={status} error={error} /><GiipSection hideValues={hideValues} data={giip} status={giipStatus} error={giipError} /></div></section>
+function Investments({ hideValues, gold, status, error, giip, giipStatus, giipError, onPortfolioChange }) {
+    return <section className="india-view"><PageHeader eyebrow="LONG-TERM GROWTH" title="Investments" onPortfolioChange={onPortfolioChange} /><div className="india-investment-stack"><GoldSection hideValues={hideValues} gold={gold} status={status} error={error} /><GiipSection hideValues={hideValues} data={giip} status={giipStatus} error={giipError} /></div></section>
 }
 
-export default function IndiaPortfolio({ view, hideValues, onNavigate, savingsAccounts, savingsStatus, savingsError, deposits, depositsStatus, depositsError, ppfTransactions, ppfStatus, ppfError, gold, goldStatus, goldError, giip, giipStatus, giipError }) {
+export default function IndiaPortfolio({ view, hideValues, onNavigate, onPortfolioChange, savingsAccounts, savingsStatus, savingsError, deposits, depositsStatus, depositsError, ppfTransactions, ppfStatus, ppfError, gold, goldStatus, goldError, giip, giipStatus, giipError }) {
     const savingsTotal = savingsAccounts.reduce((sum, account) => sum + (account.balance || 0), 0)
     const depositsTotal = deposits.reduce((sum, deposit) => sum + (deposit.initialBalance || 0), 0)
     const { balance: ppfBalance } = getPpfTotals(ppfTransactions)
@@ -217,8 +217,8 @@ export default function IndiaPortfolio({ view, hideValues, onNavigate, savingsAc
     const giipPaidSoFar = Number.parseFloat(String(giip["paid-so-far"] || "").replace(/[^\d.-]/g, ""))
     const investmentsTotal = goldTotal + (Number.isFinite(giipPaidSoFar) ? giipPaidSoFar : 0)
 
-    if (view === "savings") return <Savings hideValues={hideValues} accounts={savingsAccounts} status={savingsStatus} error={savingsError} />
-    if (view === "deposits") return <Deposits hideValues={hideValues} deposits={deposits} status={depositsStatus} error={depositsError} ppfTransactions={ppfTransactions} ppfStatus={ppfStatus} ppfError={ppfError} />
-    if (view === "investments") return <Investments hideValues={hideValues} gold={gold} status={goldStatus} error={goldError} giip={giip} giipStatus={giipStatus} giipError={giipError} />
-    return <IndiaHome hideValues={hideValues} onNavigate={onNavigate} savingsTotal={savingsTotal} depositsTotal={depositsTotal} ppfBalance={ppfBalance} investmentsTotal={investmentsTotal} />
+    if (view === "savings") return <Savings hideValues={hideValues} accounts={savingsAccounts} status={savingsStatus} error={savingsError} onPortfolioChange={onPortfolioChange} />
+    if (view === "deposits") return <Deposits hideValues={hideValues} deposits={deposits} status={depositsStatus} error={depositsError} ppfTransactions={ppfTransactions} ppfStatus={ppfStatus} ppfError={ppfError} onPortfolioChange={onPortfolioChange} />
+    if (view === "investments") return <Investments hideValues={hideValues} gold={gold} status={goldStatus} error={goldError} giip={giip} giipStatus={giipStatus} giipError={giipError} onPortfolioChange={onPortfolioChange} />
+    return <IndiaHome hideValues={hideValues} onNavigate={onNavigate} savingsTotal={savingsTotal} depositsTotal={depositsTotal} ppfBalance={ppfBalance} investmentsTotal={investmentsTotal} onPortfolioChange={onPortfolioChange} />
 }

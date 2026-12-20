@@ -79,7 +79,7 @@ function GoalCard({ goal, index, hideValues }) {
     )
 }
 
-export default function Goals({ definitions, accounts, metrics, status, error, hideValues }) {
+export default function Goals({ definitions, accounts, metrics, status, error, hideValues, onPortfolioChange }) {
     const goals = resolveGoals(definitions, accounts, metrics)
 
     return (
@@ -89,7 +89,7 @@ export default function Goals({ definitions, accounts, metrics, status, error, h
                     <p className="section-eyebrow">PLANNING</p>
                     <div className="goals-title-row"><h1 id="goals-view-title">Financial Goals</h1><span className="goals-source-badge">Active Goals: <strong>{goals.length}</strong></span></div>
                 </div>
-                <span className="us-page-flag" role="img" aria-label="United States portfolio">🇺🇸</span>
+                <button type="button" className="us-page-flag" aria-label="Double-click to switch to India portfolio" title="Double-click to switch to India" onDoubleClick={() => onPortfolioChange("india")}>🇺🇸</button>
             </div>
 
             {status === "loading" ? (

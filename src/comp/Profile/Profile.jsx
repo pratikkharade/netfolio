@@ -11,7 +11,7 @@ export default function Profile({ date, isLoading, hasError, setIsAuthenticated,
             <div className="profile-heading">
                 <div>
                     <p className="section-eyebrow">PROFILE</p>
-                    <div className="page-title-row"><h1 id="profile-title">Settings</h1><span className={isIndiaPortfolio ? "india-page-flag" : "us-page-flag"} role="img" aria-label={isIndiaPortfolio ? "India portfolio" : "United States portfolio"}>{isIndiaPortfolio ? "🇮🇳" : "🇺🇸"}</span></div>
+                    <div className="page-title-row"><h1 id="profile-title">Settings</h1><button type="button" className={isIndiaPortfolio ? "india-page-flag" : "us-page-flag"} aria-label={`Double-click to switch to ${isIndiaPortfolio ? "US" : "India"} portfolio`} title={`Double-click to switch to ${isIndiaPortfolio ? "US" : "India"}`} onDoubleClick={() => onPortfolioChange(isIndiaPortfolio ? "us" : "india")}>{isIndiaPortfolio ? "🇮🇳" : "🇺🇸"}</button></div>
                 </div>
             </div>
 

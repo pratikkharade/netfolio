@@ -2,7 +2,7 @@ import Card from "../Card/Card.jsx"
 import Loading from "../Loading/Loading.jsx"
 import "./Overview.css"
 
-export default function Overview({ netWorth, totalAssets, totalLiabilities, isLoading, loanSummary, loanStatus, hideValues }) {
+export default function Overview({ netWorth, totalAssets, totalLiabilities, isLoading, loanSummary, loanStatus, hideValues, onPortfolioChange }) {
     const grossPosition = totalAssets + totalLiabilities
     const assetShare = grossPosition > 0 ? (totalAssets / grossPosition) * 100 : 100
     const liabilityShare = grossPosition > 0 ? (totalLiabilities / grossPosition) * 100 : 0
@@ -12,7 +12,7 @@ export default function Overview({ netWorth, totalAssets, totalLiabilities, isLo
         <section className="overview-view" aria-labelledby="overview-title">
             <div className="overview-heading">
                 <p className="section-eyebrow">OVERVIEW</p>
-                <div className="page-title-row"><h1 id="overview-title">Pratik's Finances</h1><span className="us-page-flag" role="img" aria-label="United States portfolio">🇺🇸</span></div>
+                <div className="page-title-row"><h1 id="overview-title">Pratik's Finances</h1><button type="button" className="us-page-flag" aria-label="Double-click to switch to India portfolio" title="Double-click to switch to India" onDoubleClick={() => onPortfolioChange("india")}>🇺🇸</button></div>
             </div>
 
             <div className="summary-grid">

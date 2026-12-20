@@ -466,6 +466,7 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
                             view={activeView}
                             hideValues={hideValues}
                             onNavigate={handleNavigate}
+                            onPortfolioChange={handlePortfolioChange}
                             savingsAccounts={indiaSavings}
                             savingsStatus={indiaSavingsStatus}
                             savingsError={indiaSavingsError}
@@ -491,6 +492,7 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
                             loanSummary={loanData?.summary}
                             loanStatus={loanStatus}
                             hideValues={hideValues}
+                            onPortfolioChange={handlePortfolioChange}
                         />
                     ) : activeView === "accounts" ? (
                         <Details
@@ -500,6 +502,7 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
                             totalLiabilities={totalLiabilities}
                             isLoading={isLoading}
                             hideValues={hideValues}
+                            onPortfolioChange={handlePortfolioChange}
                         />
                     ) : activeView === "goals" ? (
                         <Goals
@@ -513,12 +516,13 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
                             status={goalsStatus === "error" || status === "error" ? "error" : goalsStatus === "loading" || status === "loading" ? "loading" : "success"}
                             error={goalsStatus === "error" ? goalsError : error}
                             hideValues={hideValues}
+                            onPortfolioChange={handlePortfolioChange}
                         />
                     ) : activeView === "loan" ? (
                         <section className="loan-page" aria-labelledby="auto-loan-page-title">
                             <div className="loan-page-heading">
                                 <p className="section-eyebrow">FINANCING</p>
-                                <div className="page-title-row"><h1 id="auto-loan-page-title">Auto Loan</h1><span className="us-page-flag" role="img" aria-label="United States portfolio">🇺🇸</span></div>
+                                <div className="page-title-row"><h1 id="auto-loan-page-title">Auto Loan</h1><button type="button" className="us-page-flag" aria-label="Double-click to switch to India portfolio" title="Double-click to switch to India" onDoubleClick={() => handlePortfolioChange("india")}>🇺🇸</button></div>
                             </div>
                             <LoanDetails
                                 loanData={loanData}

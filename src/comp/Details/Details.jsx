@@ -13,7 +13,7 @@ const accountGroups = [
     { key: "cc", type: "liability", title: "Credit cards" },
 ]
 
-function Details({ categories, netWorth, totalAssets, totalLiabilities, isLoading, hideValues }) {
+function Details({ categories, netWorth, totalAssets, totalLiabilities, isLoading, hideValues, onPortfolioChange }) {
     const displayValue = (value) => isLoading
         ? <Loading variant="inline" />
         : hideValues ? "XXXXX" : formatCurrency(value)
@@ -22,7 +22,7 @@ function Details({ categories, netWorth, totalAssets, totalLiabilities, isLoadin
         <section className="accounts-view" aria-labelledby="accounts-view-title">
             <div className="accounts-view-heading">
                 <p className="section-eyebrow">PORTFOLIO</p>
-                <div className="page-title-row"><h1 id="accounts-view-title">Accounts</h1><span className="us-page-flag" role="img" aria-label="United States portfolio">🇺🇸</span></div>
+                <div className="page-title-row"><h1 id="accounts-view-title">Accounts</h1><button type="button" className="us-page-flag" aria-label="Double-click to switch to India portfolio" title="Double-click to switch to India" onDoubleClick={() => onPortfolioChange("india")}>🇺🇸</button></div>
             </div>
 
             <div className="accounts-summary-grid" aria-label="Account totals">
