@@ -24,9 +24,9 @@
     position: absolute;
     top: 4px;
     bottom: 4px;
-    left: calc(var(--highlight-left) + 2px);
-    width: calc(var(--highlight-width) - 4px);
-    border-radius: 14px;
+    left: calc(var(--highlight-left) - 4px);
+    width: calc(var(--highlight-width) + 8px);
+    border-radius: 32px;
     background: var(--accent-soft);
     pointer-events: none;
     transition: left 280ms cubic-bezier(.22, 1, .36, 1), background-color 160ms ease;
@@ -45,10 +45,10 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    margin: 4px 2px;
+    margin: 4px 4px;
     padding: 8px 10px;
     border: 0;
-    border-radius: 14px;
+    border-radius: 32px;
     color: var(--text-muted);
     font-size: 0.72rem;
     font-weight: 650;
@@ -63,6 +63,7 @@
 }
 
 .bottom-nav button:hover {
+    border-radius: 32px;
     color: var(--accent);
     background: var(--accent-soft);
 }
@@ -94,23 +95,24 @@
 @media (max-width: 560px) {
     .bottom-nav-shell {
         position: absolute;
-        right: 12px;
-        bottom: 12px;
-        left: 12px;
+        right: 20px;
+        bottom: 20px;
+        left: 20px;
         z-index: 60;
         width: auto;
         margin: 0;
         padding-bottom: 0;
         border: 1px solid var(--border);
-        border-radius: 20px;
+        border-radius: 32px;
         background: color-mix(in srgb, var(--chrome-surface) 0%, transparent);
         box-shadow: 0 16px 38px var(--shadow-color);
         backdrop-filter: blur(20px) saturate(150%);
     }
 
     .bottom-nav {
-        width: 100%;
+        width: calc(100% - 16px);
         min-height: 62px;
+        margin: 0 8px;
     }
 
     .bottom-nav button {
@@ -135,9 +137,14 @@
         min-height: 58px;
         overflow: hidden;
         border: 1px solid var(--border);
-        border-radius: 16px;
+        border-radius: 32px;
         background: var(--surface);
         box-shadow: 0 16px 42px var(--shadow-color);
         backdrop-filter: blur(18px);
+    }
+
+    .bottom-nav-highlight {
+        left: calc(var(--highlight-left) + 4px);
+        width: calc(var(--highlight-width) - 8px);
     }
 }
