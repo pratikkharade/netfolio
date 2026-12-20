@@ -16,12 +16,16 @@
     margin: 0 auto;
 }
 
+.bottom-nav.is-india-nav {
+    grid-template-columns: 1fr 1fr 1.22fr 1fr 1fr;
+}
+
 .bottom-nav-highlight {
     position: absolute;
     top: 4px;
     bottom: 4px;
-    left: calc((100% / 5) * var(--active-index) + 2px);
-    width: calc((100% / 5) - 4px);
+    left: calc(var(--highlight-left) + 2px);
+    width: calc(var(--highlight-width) - 4px);
     border-radius: 14px;
     background: var(--accent-soft);
     pointer-events: none;

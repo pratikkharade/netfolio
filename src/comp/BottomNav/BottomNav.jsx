@@ -13,22 +13,45 @@ const usNavigationItems = [
 const indiaNavigationItems = [
     { id: "home", label: "Home", Icon: House },
     { id: "savings", label: "Savings", Icon: IndianRupee },
-    { id: "deposits", label: "Deposits", Icon: Landmark },
     { id: "investments", label: "Investments", Icon: TrendingUp },
+    { id: "deposits", label: "Deposits", Icon: Landmark },
     { id: "profile", label: "Profile", Icon: UserRound },
 ]
 
 export default function BottomNav({ activeView, onNavigate, portfolio = "us" }) {
     const navigationItems = portfolio === "india" ? indiaNavigationItems : usNavigationItems
     const activeIndex = Math.max(0, navigationItems.findIndex((item) => item.id === activeView))
+    const tabWeights = navigationItems.map((item) => portfolio === "india" && item.id === "investments" ? 1.22 : 1)
     const [dragPosition, setDragPosition] = useState(null)
     const dragRef = useRef(null)
     const suppressClickRef = useRef(false)
 
+    const getHighlightGeometry = (position) => {
+        const totalWeight = tabWeights.reduce((sum, weight) => sum + weight, 0)
+        const centers = tabWeights.reduce((result, weight, index) => {
+            const previousEnd = index === 0 ? 0 : result[index - 1] + tabWeights[index - 1] / (2 * totalWeight)
+            result.push(previousEnd + weight / (2 * totalWeight))
+            return result
+        }, [])
+        const safePosition = Math.max(0, Math.min(navigationItems.length - 1, position))
+        const startIndex = Math.floor(safePosition)
+        const endIndex = Math.min(navigationItems.length - 1, Math.ceil(safePosition))
+        const progress = safePosition - startIndex
+        const width = (tabWeights[startIndex] + (tabWeights[endIndex] - tabWeights[startIndex]) * progress) / totalWeight
+        const center = centers[startIndex] + (centers[endIndex] - centers[startIndex]) * progress
+
+        return { center, left: center - width / 2, width, centers }
+    }
+
     const getDragPosition = (clientX) => {
         const { bounds, startIndex, startX } = dragRef.current
-        const tabWidth = bounds.width / navigationItems.length
-        return Math.max(0, Math.min(navigationItems.length - 1, startIndex + (clientX - startX) / tabWidth))
+        const startCenter = getHighlightGeometry(startIndex).center
+        const centers = getHighlightGeometry(0).centers
+        const targetCenter = Math.max(centers[0], Math.min(centers[centers.length - 1], startCenter + (clientX - startX) / bounds.width))
+        const upperIndex = centers.findIndex((center) => center >= targetCenter)
+        if (upperIndex <= 0) return 0
+        const lowerIndex = upperIndex - 1
+        return lowerIndex + (targetCenter - centers[lowerIndex]) / (centers[upperIndex] - centers[lowerIndex])
     }
 
     const handlePointerDown = (event, index) => {
@@ -61,8 +84,7 @@ export default function BottomNav({ activeView, onNavigate, portfolio = "us" }) 
         const drag = dragRef.current
         if (!drag) return
 
-        const tabWidth = drag.bounds.width / navigationItems.length
-        const destinationIndex = Math.round(Math.max(0, Math.min(navigationItems.length - 1, drag.startIndex + (event.clientX - drag.startX) / tabWidth)))
+        const destinationIndex = Math.round(getDragPosition(event.clientX))
         if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
         dragRef.current = null
         setDragPosition(null)
@@ -89,8 +111,8 @@ export default function BottomNav({ activeView, onNavigate, portfolio = "us" }) 
 
     return (
         <footer className="bottom-nav-shell">
-            <nav className="bottom-nav" aria-label="Primary navigation">
-                <span className={`bottom-nav-highlight ${dragPosition !== null ? "is-dragging" : ""}`} style={{ "--active-index": dragPosition ?? activeIndex }} aria-hidden="true" />
+            <nav className={`bottom-nav ${portfolio === "india" ? "is-india-nav" : ""}`} aria-label="Primary navigation">
+                <span className={`bottom-nav-highlight ${dragPosition !== null ? "is-dragging" : ""}`} style={{ "--highlight-left": `${getHighlightGeometry(dragPosition ?? activeIndex).left * 100}%`, "--highlight-width": `${getHighlightGeometry(dragPosition ?? activeIndex).width * 100}%` }} aria-hidden="true" />
                 {navigationItems.map((item) => {
                     const NavIcon = item.Icon
 

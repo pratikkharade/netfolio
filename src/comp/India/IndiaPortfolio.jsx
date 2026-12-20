@@ -85,7 +85,7 @@ function IndiaHome({ hideValues, onNavigate, savingsTotal, depositsTotal, ppfBal
 
     return <section className="india-view"><PageHeader eyebrow="OVERVIEW" title="Pratik's Finances" onPortfolioChange={onPortfolioChange} />
         <Card title="Net worth" valueLabel={formatIndianCurrency(netWorth)} tone="primary" featured hideValue={hideValues} />
-        <div className="india-stat-grid"><Summary label="Savings" value={hideValues ? "XXXXX" : formatIndianCurrency(savingsTotal)} onClick={() => onNavigate("savings")} /><Summary label="Fixed deposits" value={hideValues ? "XXXXX" : formatIndianCurrency(depositsTotal)} onClick={() => onNavigate("deposits")} /><Summary label="PPF" value={hideValues ? "XXXXX" : formatIndianCurrency(ppfBalance)} onClick={() => onNavigate("deposits")} /><Summary label="Investments" value={hideValues ? "XXXXX" : formatIndianCurrency(investmentsTotal)} onClick={() => onNavigate("investments")} /></div>
+        <div className="india-stat-grid"><Summary label="Savings" value={hideValues ? "XXXXX" : formatIndianCurrency(savingsTotal)} onClick={() => onNavigate("savings")} /><Summary label="Investments" value={hideValues ? "XXXXX" : formatIndianCurrency(investmentsTotal)} onClick={() => onNavigate("investments")} /><Summary label="Fixed deposits" value={hideValues ? "XXXXX" : formatIndianCurrency(depositsTotal)} onClick={() => onNavigate("deposits")} /><Summary label="PPF" value={hideValues ? "XXXXX" : formatIndianCurrency(ppfBalance)} onClick={() => onNavigate("deposits")} /></div>
     </section>
 }
 
