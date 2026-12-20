@@ -29,6 +29,10 @@
     will-change: left;
 }
 
+.bottom-nav-highlight.is-dragging {
+    transition: left 90ms cubic-bezier(.22, 1, .36, 1), background-color 160ms ease;
+}
+
 .bottom-nav button {
     position: relative;
     display: flex;
@@ -37,8 +41,10 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
+    margin: 4px 2px;
     padding: 8px 10px;
     border: 0;
+    border-radius: 14px;
     color: var(--text-muted);
     font-size: 0.72rem;
     font-weight: 650;
@@ -53,13 +59,21 @@
 }
 
 .bottom-nav button:hover {
-    color: var(--text-secondary);
+    color: var(--accent);
     background: var(--accent-soft);
 }
 
 .bottom-nav button.is-active {
     color: var(--accent);
     background: transparent;
+}
+
+.bottom-nav button.is-active {
+    touch-action: pan-y;
+}
+
+.bottom-nav button.is-active:active {
+    cursor: grabbing;
 }
 
 .bottom-nav button:disabled {
@@ -85,7 +99,7 @@
         padding-bottom: 0;
         border: 1px solid var(--border);
         border-radius: 20px;
-        background: var(--chrome-surface);
+        background: color-mix(in srgb, var(--chrome-surface) 0%, transparent);
         box-shadow: 0 16px 38px var(--shadow-color);
         backdrop-filter: blur(20px) saturate(150%);
     }
