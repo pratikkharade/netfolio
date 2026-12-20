@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { AlertCircle, Clock3, RefreshCw } from "lucide-react"
-import { data_url, goals_url, india_deposits_fds_url, india_deposits_ppf_url, india_savings_url, loan_history_url, loan_summary_url } from "../../config.jsx"
+import { data_url, goals_url, india_deposits_fds_url, india_deposits_ppf_url, india_investments_gold_url, india_investments_hdfc_giip_url, india_savings_url, loan_history_url, loan_summary_url } from "../../config.jsx"
 import { getTotalByType } from "../helpers.jsx"
 import BottomNav from "../BottomNav/BottomNav.jsx"
 import Details from "../Details/Details.jsx"
@@ -125,6 +125,36 @@ function parseIndiaPpfCSV(rawData) {
         })
 }
 
+function parseIndiaGoldCSV(rawData) {
+    const rows = parseCSV(rawData)
+    const rate = Number.parseFloat((rows[0]?.[1] || "").replace(/[^\d.-]/g, ""))
+
+    return {
+        ratePerTenGrams: Number.isFinite(rate) ? rate : null,
+        holdings: rows
+            .slice(2)
+            .filter((row) => row.some((cell) => cell.trim()))
+            .map((row) => {
+                const weight = Number.parseFloat((row[2] || "").replace(/[^\d.-]/g, ""))
+                const value = Number.parseFloat((row[3] || "").replace(/[^\d.-]/g, ""))
+                return {
+                    type: row[0]?.trim().toLowerCase() || "",
+                    subtype: row[1]?.trim() || "Unspecified",
+                    weight: Number.isFinite(weight) ? weight : 0,
+                    value: Number.isFinite(value) ? value : 0,
+                }
+            }),
+    }
+}
+
+function parseIndiaGiipCSV(rawData) {
+    return Object.fromEntries(
+        parseCSV(rawData)
+            .filter((row) => row[0]?.trim())
+            .map((row) => [row[0].trim().toLowerCase(), row[1]?.trim() || ""])
+    )
+}
+
 async function fetchCSV(url, signal) {
     const separator = url.includes("?") ? "&" : "?"
     const response = await fetch(`${url}${separator}t=${Date.now()}`, {
@@ -158,6 +188,12 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
     const [indiaPpfTransactions, setIndiaPpfTransactions] = useState([])
     const [indiaPpfStatus, setIndiaPpfStatus] = useState("loading")
     const [indiaPpfError, setIndiaPpfError] = useState("")
+    const [indiaGold, setIndiaGold] = useState({ ratePerTenGrams: null, holdings: [] })
+    const [indiaGoldStatus, setIndiaGoldStatus] = useState("loading")
+    const [indiaGoldError, setIndiaGoldError] = useState("")
+    const [indiaGiip, setIndiaGiip] = useState({})
+    const [indiaGiipStatus, setIndiaGiipStatus] = useState("loading")
+    const [indiaGiipError, setIndiaGiipError] = useState("")
     const [hideValues, setHideValues] = useState(
         () => localStorage.getItem(VALUES_HIDDEN_KEY) === "true"
     )
@@ -297,6 +333,38 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
                 setIndiaPpfError("We couldn’t load PPF transactions.")
             })
 
+        fetchCSV(india_investments_gold_url, controller.signal)
+            .then(parseIndiaGoldCSV)
+            .then((nextIndiaGold) => {
+                if (isCancelled) return
+
+                setIndiaGold(nextIndiaGold)
+                setIndiaGoldStatus("success")
+                setIndiaGoldError("")
+            })
+            .catch((fetchError) => {
+                if (fetchError.name === "AbortError") return
+                setIndiaGold({ ratePerTenGrams: null, holdings: [] })
+                setIndiaGoldStatus("error")
+                setIndiaGoldError("We couldn’t load gold investments.")
+            })
+
+        fetchCSV(india_investments_hdfc_giip_url, controller.signal)
+            .then(parseIndiaGiipCSV)
+            .then((nextIndiaGiip) => {
+                if (isCancelled) return
+
+                setIndiaGiip(nextIndiaGiip)
+                setIndiaGiipStatus("success")
+                setIndiaGiipError("")
+            })
+            .catch((fetchError) => {
+                if (fetchError.name === "AbortError") return
+                setIndiaGiip({})
+                setIndiaGiipStatus("error")
+                setIndiaGiipError("We couldn’t load HDFC GIIP.")
+            })
+
         return () => {
             isCancelled = true
             controller.abort()
@@ -329,6 +397,10 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
         setIndiaDepositsError("")
         setIndiaPpfStatus("loading")
         setIndiaPpfError("")
+        setIndiaGoldStatus("loading")
+        setIndiaGoldError("")
+        setIndiaGiipStatus("loading")
+        setIndiaGiipError("")
         setRequestKey((key) => key + 1)
     }
 
@@ -403,6 +475,12 @@ export default function FinanceApp({ setIsAuthenticated, theme, onThemeChange })
                             ppfTransactions={indiaPpfTransactions}
                             ppfStatus={indiaPpfStatus}
                             ppfError={indiaPpfError}
+                            gold={indiaGold}
+                            goldStatus={indiaGoldStatus}
+                            goldError={indiaGoldError}
+                            giip={indiaGiip}
+                            giipStatus={indiaGiipStatus}
+                            giipError={indiaGiipError}
                         />
                     ) : activeView === "home" ? (
                         <Overview

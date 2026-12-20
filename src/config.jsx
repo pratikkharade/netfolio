@@ -10,3 +10,5 @@ export const goals_url = sheet_url("Goals");
 export const india_savings_url = sheet_url("India-savings");
 export const india_deposits_fds_url = sheet_url("India-deposits-fds");
 export const india_deposits_ppf_url = sheet_url("India-deposits-ppf");
+export const india_investments_gold_url = sheet_url("India-investments-gold");
+export const india_investments_hdfc_giip_url = sheet_url("India-investments-hdfc-giip");

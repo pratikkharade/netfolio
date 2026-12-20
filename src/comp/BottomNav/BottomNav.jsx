@@ -13,7 +13,7 @@ const indiaNavigationItems = [
     { id: "home", label: "Home", Icon: House },
     { id: "savings", label: "Savings", Icon: IndianRupee },
     { id: "deposits", label: "Deposits", Icon: Landmark },
-    { id: "investments", label: "Investments", Icon: TrendingUp, disabled: true },
+    { id: "investments", label: "Investments", Icon: TrendingUp },
     { id: "profile", label: "Profile", Icon: UserRound },
 ]
 

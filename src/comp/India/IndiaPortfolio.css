@@ -10,6 +10,7 @@
 .india-summary-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text-muted); font-size: .78rem; font-weight: 650; }
 .india-summary strong { color: var(--text-primary); font-size: clamp(1.55rem, 4vw, 2.15rem); letter-spacing: -.04em; }
 .india-summary small { display: inline-flex; align-items: center; gap: 3px; color: var(--asset); font-size: .76rem; font-weight: 700; }
+.india-investment-stack { display: grid; gap: 14px; }
 .india-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
 .india-stat-grid .india-summary { padding: 18px; background: var(--surface); }
 .india-stat-grid .india-summary strong { font-size: 1.25rem; }
@@ -60,6 +61,52 @@
 .india-ppf-details > div:nth-child(3) { padding-left: 0; padding-top: 14px; border-left: 0; border-top: 1px solid var(--deposit-card-divider); }
 .india-ppf-details > div:last-child { padding-top: 14px; border-top: 1px solid var(--deposit-card-divider); }
 .india-ppf-details strong { overflow: hidden; color: var(--deposit-card-text); font-size: .92rem; text-overflow: ellipsis; white-space: nowrap; }
+.india-gold-section { overflow: hidden; border: 1px solid var(--deposit-card-border); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--deposit-card-header-start), var(--deposit-card-header-end)); }
+.india-gold-heading { display: flex; align-items: center; gap: 11px; padding: 18px; color: var(--deposit-card-text); }
+.india-gold-heading > svg { width: 28px; height: 28px; color: var(--accent); }
+.india-gold-heading h2 { margin-bottom: 0; color: inherit; }
+.india-gold-heading strong { margin-left: auto; font-size: 1.05rem; letter-spacing: -.025em; }
+.india-gold-content { display: grid; gap: 12px; padding: 0 10px 10px; }
+.india-gold-content > .india-state { padding: 0 8px 8px; }
+.india-gold-card { overflow: hidden; border: 1px solid var(--deposit-card-border); border-radius: 14px; background: var(--deposit-card-background); }
+.india-gold-card.is-open { border-color: var(--accent); }
+.india-gold-toggle { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; width: 100%; min-height: 72px; align-items: center; gap: 12px; padding: 14px; border: 0; color: var(--deposit-card-text); background: var(--deposit-card-background); text-align: left; cursor: pointer; }
+.india-gold-toggle > svg:first-child { width: 34px; height: 34px; padding: 8px; border-radius: 10px; color: var(--accent); background: var(--deposit-card-icon-background); }
+.india-gold-toggle > span { font-size: .94rem; font-weight: 700; }
+.india-gold-toggle > strong { font-size: 1.05rem; letter-spacing: -.025em; }
+.india-gold-toggle > svg:last-child { color: var(--deposit-card-muted); }
+.india-gold-expandable { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 280ms ease, opacity 180ms ease; }
+.india-gold-card.is-open .india-gold-expandable { max-height: 1000px; opacity: 1; transition: max-height 360ms ease, opacity 220ms ease 60ms; }
+.india-pure-gold-details { display: grid; border-top: 1px solid var(--deposit-card-divider); }
+.india-pure-gold-details > div { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; min-height: 56px; padding: 12px 14px; border-top: 1px solid var(--deposit-card-divider); }
+.india-pure-gold-details > div:first-child { border-top: 0; }
+.india-pure-gold-details svg { width: 24px; height: 24px; padding: 4px; border-radius: 8px; color: var(--accent); background: var(--deposit-card-icon-background); }
+.india-pure-gold-details span, .india-jewellery-item small { color: var(--deposit-card-muted); font-size: .7rem; font-weight: 650; }
+.india-pure-gold-details strong { overflow: hidden; color: var(--deposit-card-text); font-size: .9rem; text-overflow: ellipsis; white-space: nowrap; }
+.india-jewellery-list { border-top: 1px solid var(--deposit-card-divider); }
+.india-jewellery-item { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 10px; padding: 13px 14px; border-top: 1px solid var(--deposit-card-divider); }
+.india-jewellery-item:first-child { border-top: 0; }
+.india-jewellery-item > svg { width: 32px; height: 32px; padding: 7px; border-radius: 10px; color: var(--accent); background: var(--deposit-card-icon-background); }
+.india-jewellery-item > span { display: grid; min-width: 0; gap: 4px; }
+.india-jewellery-item strong { overflow: hidden; color: var(--deposit-card-text); font-size: .8rem; text-overflow: ellipsis; white-space: nowrap; }
+.india-giip-section { overflow: hidden; border: 1px solid var(--deposit-card-border); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--deposit-card-header-start), var(--deposit-card-header-end)); }
+.india-giip-heading { display: flex; align-items: center; gap: 11px; padding: 18px; color: var(--deposit-card-text); }
+.india-giip-heading > svg { width: 28px; height: 28px; color: var(--accent); }
+.india-giip-heading h2 { margin-bottom: 0; color: inherit; }
+.india-giip-card { margin: 0 10px 10px; overflow: hidden; border: 1px solid var(--deposit-card-border); border-radius: 14px; background: var(--deposit-card-background); }
+.india-giip-toggle { display: grid; grid-template-columns: 1fr auto; width: 100%; align-items: center; gap: 10px; padding: 18px; border: 0; color: var(--deposit-card-text); background: var(--deposit-card-background); text-align: left; cursor: pointer; }
+.india-giip-toggle .india-amount-eyebrow { grid-column: 1; }
+.india-giip-toggle strong { grid-column: 1; color: var(--deposit-card-text); font-size: clamp(1.45rem, 6vw, 2.1rem); line-height: 1.1; letter-spacing: -.04em; }
+.india-giip-toggle > svg { grid-column: 2; grid-row: 1 / span 2; color: var(--deposit-card-muted); }
+.india-giip-expandable { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 280ms ease, opacity 180ms ease; }
+.india-giip-card.is-open .india-giip-expandable { max-height: 420px; opacity: 1; transition: max-height 360ms ease, opacity 220ms ease 60ms; }
+.india-giip-expandable .india-state { padding: 0 18px 18px; }
+.india-giip-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--deposit-card-divider); }
+.india-giip-details > div { display: grid; min-width: 0; gap: 6px; padding: 14px; border-top: 1px solid var(--deposit-card-divider); border-left: 1px solid var(--deposit-card-divider); }
+.india-giip-details > div:nth-child(-n + 2) { border-top: 0; }
+.india-giip-details > div:nth-child(odd) { border-left: 0; }
+.india-giip-details span { color: var(--deposit-card-muted); font-size: .7rem; font-weight: 650; }
+.india-giip-details strong { overflow: hidden; color: var(--deposit-card-text); font-size: .88rem; text-overflow: ellipsis; white-space: nowrap; }
 .india-deposit-card { overflow: hidden; border: 1px solid var(--deposit-card-border); border-radius: var(--radius-lg); background: var(--deposit-card-background); }
 .india-deposit-card.is-open { border-color: #2563eb; }
 .india-deposit-toggle { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto; width: 100%; min-height: 88px; align-items: center; gap: 15px; padding: 16px; border: 0; color: var(--deposit-card-text); background: linear-gradient(135deg, var(--deposit-card-header-start), var(--deposit-card-header-end)); text-align: left; cursor: pointer; }
@@ -77,5 +124,6 @@
 .india-deposit-details > div:nth-child(even) { padding-left: 14px; }
 .india-deposit-details dd { margin: 0; color: var(--deposit-card-text); font-size: .86rem; font-weight: 700; word-break: break-word; }
 @media (max-width: 560px) { .india-deposit-toggle { grid-template-columns: 30px repeat(3, minmax(0, 1fr)) 18px; min-height: 76px; gap: 7px; padding: 12px 10px; } .india-deposit-toggle > svg:first-child { width: 30px; height: 30px; padding: 7px; } .india-deposit-toggle small { font-size: .58rem; } .india-deposit-toggle strong { font-size: .7rem; } .india-deposit-toggle > span:nth-of-type(3) strong { white-space: normal; line-height: 1.2; } }
+@media (max-width: 560px) { .india-jewellery-item { grid-template-columns: 28px repeat(3, minmax(0, 1fr)); gap: 7px; padding: 11px 10px; } .india-jewellery-item > svg { width: 28px; height: 28px; padding: 6px; } .india-jewellery-item small { font-size: .58rem; } .india-jewellery-item strong { font-size: .68rem; } }
 @media (max-width: 420px) { .india-ppf-balance { padding: 14px; } .india-ppf-icon { width: 46px; height: 46px; } .india-ppf-details { padding: 14px 10px; } .india-ppf-details > div { padding: 0 9px; } .india-ppf-details span { font-size: .63rem; } .india-ppf-details strong { font-size: .8rem; } }
 @media (max-width: 560px) { .india-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
